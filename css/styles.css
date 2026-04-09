@@ -1,0 +1,752 @@
+/* =============================================
+   CSS Variables & Design System
+   ============================================= */
+:root {
+  --color-black: #2a2922;
+  --color-beige: #eed9c4;
+  --color-green: #add16e;
+  --color-red: #ef735e;
+  --color-backdrop: rgba(42, 41, 34, 0.6);
+  --transition-fast: 0.3s ease;
+  --border-radius: 12px;
+  --font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* =============================================
+   Reset & Base
+   ============================================= */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-family);
+  color: var(--color-black);
+  background: #1a1a1a;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* =============================================
+   Screen System
+   ============================================= */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: none;
+  z-index: 1;
+}
+
+.screen.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =============================================
+   Menu Screen — Map fills full screen
+   ============================================= */
+#menu-screen {
+  background: #333;
+}
+
+.map-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.map-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  z-index: 0;
+}
+
+.character {
+  position: absolute;
+  height: 32%;
+  cursor: pointer;
+  z-index: 1;
+  transition: transform 0.3s ease, filter 0.3s ease;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
+}
+
+.character:hover {
+  transform: scale(1.12);
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.5));
+}
+
+/* Position characters within the white map area */
+#char-maxim {
+  left: 15%;
+  top: 32%;
+}
+
+#char-dasha {
+  left: 42%;
+  top: 26%;
+}
+
+#char-ilya {
+  left: 68%;
+  top: 38%;
+}
+
+/* =============================================
+   Story Screen
+   ============================================= */
+#story-screen {
+  background: #000;
+}
+
+#slide-container {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.slide-img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 1;
+}
+
+.slide-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* =============================================
+   Back to Menu Button (← arrow)
+   ============================================= */
+.btn-back-menu {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(42, 41, 34, 0.65);
+  color: var(--color-beige);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn-back-menu:hover {
+  transform: scale(1.15);
+  background: rgba(42, 41, 34, 0.85);
+}
+
+/* =============================================
+   Flash Border
+   ============================================= */
+.flash-border {
+  position: fixed;
+  inset: 0;
+  border: 8px solid transparent;
+  pointer-events: none;
+  z-index: 50;
+  transition: border-color 0.15s ease;
+}
+
+.flash-border.flash-green {
+  border-color: var(--color-green);
+  animation: flash-pulse 0.6s ease;
+}
+
+.flash-border.flash-red {
+  border-color: var(--color-red);
+  animation: flash-pulse 0.6s ease;
+}
+
+@keyframes flash-pulse {
+  0% {
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* =============================================
+   Text Overlays
+   ============================================= */
+.text-overlay {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  max-width: 900px;
+  background: var(--color-beige);
+  color: var(--color-black);
+  border-radius: var(--border-radius);
+  padding: 20px 28px;
+  z-index: 10;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  animation: slide-up 0.35s ease;
+}
+
+.center-overlay {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70%;
+  max-width: 750px;
+  background: var(--color-beige);
+  color: var(--color-black);
+  border-radius: var(--border-radius);
+  padding: 28px 36px;
+  z-index: 10;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.6;
+  text-align: center;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.35);
+  animation: fade-in 0.35s ease;
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateX(-50%) translateY(30px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* =============================================
+   Question Overlay
+   ============================================= */
+.question-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  background: var(--color-backdrop);
+  animation: fade-in-simple 0.3s ease;
+}
+
+@keyframes fade-in-simple {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.question-card {
+  background: var(--color-beige);
+  color: var(--color-black);
+  border-radius: var(--border-radius);
+  padding: 24px 32px;
+  margin-bottom: 20px;
+  max-width: 700px;
+  width: 80%;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.question-text {
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.question-answers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  width: 80%;
+  max-width: 700px;
+}
+
+.answer-card {
+  background: var(--color-beige);
+  color: var(--color-black);
+  border-radius: var(--border-radius);
+  padding: 14px 24px;
+  width: 100%;
+  text-align: center;
+  cursor: pointer;
+  font-size: 1rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  transition: background var(--transition-fast), transform 0.15s ease;
+}
+
+.answer-card:hover {
+  transform: scale(1.02);
+}
+
+.answer-card.correct {
+  background: var(--color-green);
+  cursor: default;
+}
+
+.answer-card.incorrect {
+  background: var(--color-red);
+  cursor: default;
+}
+
+/* =============================================
+   Game Container
+   ============================================= */
+.game-container {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- Select Cards Game ---- */
+.select-cards-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 16px;
+  max-width: 900px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.select-card {
+  background: var(--color-beige);
+  color: var(--color-black);
+  border-radius: var(--border-radius);
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  transition: background var(--transition-fast), transform 0.15s ease;
+  text-align: center;
+  min-width: 180px;
+}
+
+.select-card:hover {
+  transform: scale(1.04);
+}
+
+.select-card.correct {
+  background: var(--color-green);
+  cursor: default;
+}
+
+.select-card.incorrect {
+  background: var(--color-red);
+  cursor: default;
+}
+
+/* ---- Drag to Target Game (Maxim backpack) ---- */
+.drag-game-layout {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.drag-items-area {
+  position: absolute;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 16px;
+  z-index: 5;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.drag-item {
+  cursor: grab;
+  transition: transform 0.2s ease;
+}
+
+.drag-item:active {
+  cursor: grabbing;
+}
+
+.drag-item img {
+  height: 110px;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.35));
+}
+
+.drag-item:hover {
+  transform: scale(1.1);
+}
+
+.drag-target {
+  position: absolute;
+  z-index: 3;
+}
+
+/* ---- Order Cards Game ---- */
+.order-game-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+  max-width: 600px;
+  width: 90%;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.order-slot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.order-number {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--color-beige);
+  min-width: 28px;
+  text-align: center;
+}
+
+.order-drop-zone {
+  flex: 1;
+  min-height: 40px;
+  border: 2px dashed rgba(238, 217, 196, 0.4);
+  border-radius: var(--border-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.order-drop-zone.drag-over {
+  border-color: var(--color-beige);
+  background: rgba(238, 217, 196, 0.15);
+}
+
+.order-drop-zone.filled {
+  border-style: solid;
+  border-color: var(--color-green);
+  background: var(--color-green);
+}
+
+.order-card {
+  background: var(--color-beige);
+  color: var(--color-black);
+  border-radius: 8px;
+  padding: 10px 18px;
+  cursor: grab;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.15s ease;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.order-card:active {
+  cursor: grabbing;
+}
+
+.order-card:hover {
+  transform: scale(1.04);
+}
+
+.order-card.placed {
+  background: var(--color-green);
+  cursor: default;
+}
+
+.order-cards-source {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 16px;
+  padding: 12px;
+}
+
+/* ---- Drag to Box Game (Ilya) ---- */
+.box-game-layout {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.box-game-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  padding: 10px 16px;
+  max-width: 900px;
+  position: absolute;
+  top: 5%;
+  z-index: 5;
+}
+
+.box-card {
+  background: var(--color-beige);
+  color: var(--color-black);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  cursor: grab;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.15s ease, opacity 0.3s ease;
+  text-align: center;
+}
+
+.box-card:active {
+  cursor: grabbing;
+}
+
+.box-card:hover {
+  transform: scale(1.06);
+}
+
+.box-card.removed {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.drop-boxes {
+  position: absolute;
+  bottom: 3%;
+  display: flex;
+  justify-content: space-around;
+  width: 95%;
+  max-width: 1000px;
+  z-index: 5;
+}
+
+.drop-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 46%;
+}
+
+.box-image {
+  width: 260px;
+  height: auto;
+  pointer-events: none;
+}
+
+.box-label {
+  background: var(--color-beige);
+  color: var(--color-black);
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 8px;
+  text-align: center;
+  min-width: 200px;
+}
+
+.box-drop-zone {
+  width: 100%;
+  min-height: 200px;
+  border: 2px dashed rgba(238, 217, 196, 0.4);
+  border-radius: var(--border-radius);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.box-drop-zone.drag-over {
+  border-color: var(--color-beige);
+  background: rgba(238, 217, 196, 0.1);
+}
+
+/* ---- Find on Image game (clickable zone) ---- */
+.clickable-zone {
+  position: absolute;
+  cursor: pointer;
+  z-index: 5;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+.clickable-zone:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* =============================================
+   Glossary Modal
+   ============================================= */
+.glossary-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+}
+
+.glossary-backdrop {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.glossary-panel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 85%;
+  max-width: 700px;
+  max-height: 80vh;
+  background: var(--color-beige);
+  color: var(--color-black);
+  border-radius: var(--border-radius);
+  padding: 32px;
+  overflow-y: auto;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+  animation: fade-in 0.3s ease;
+}
+
+.glossary-panel h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.4rem;
+}
+
+.glossary-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: var(--color-black);
+  line-height: 1;
+}
+
+.glossary-close:hover {
+  opacity: 0.6;
+}
+
+.glossary-term {
+  margin-bottom: 16px;
+  line-height: 1.55;
+}
+
+.glossary-term strong {
+  font-size: 1rem;
+}
+
+.glossary-term p {
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+
+/* =============================================
+   Info Icon
+   ============================================= */
+.info-icon {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: none;
+  background: var(--color-beige);
+  cursor: pointer;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease;
+}
+
+.info-icon:hover {
+  transform: scale(1.15);
+}
+
+.info-icon img {
+  width: 30px;
+  height: 30px;
+}
+
+/* =============================================
+   Scrollbar Styling
+   ============================================= */
+.glossary-panel::-webkit-scrollbar,
+.select-cards-grid::-webkit-scrollbar,
+.order-game-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.glossary-panel::-webkit-scrollbar-track,
+.select-cards-grid::-webkit-scrollbar-track,
+.order-game-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.glossary-panel::-webkit-scrollbar-thumb,
+.select-cards-grid::-webkit-scrollbar-thumb,
+.order-game-container::-webkit-scrollbar-thumb {
+  background: rgba(42, 41, 34, 0.3);
+  border-radius: 3px;
+}

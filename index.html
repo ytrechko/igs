@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Интерактивный обучающий сайт по страхованию для подростков">
+  <title>Страхование — интерактивное обучение</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <!-- ===== MENU SCREEN ===== -->
+  <div id="menu-screen" class="screen active">
+    <div class="map-container">
+      <img src="menu/map.webp" alt="Карта России" class="map-bg" id="map-image">
+      <img src="menu/Maxim.webp" alt="Максим" class="character" id="char-maxim" data-story="maxim">
+      <img src="menu/Dasha.webp" alt="Даша" class="character" id="char-dasha" data-story="dasha">
+      <img src="menu/Ilya.webp" alt="Илья" class="character" id="char-ilya" data-story="ilya">
+    </div>
+  </div>
+
+  <!-- ===== STORY SCREEN ===== -->
+  <div id="story-screen" class="screen">
+    <!-- Back to menu button -->
+    <button id="btn-back-menu" class="btn-back-menu" title="Вернуться в меню">←</button>
+
+    <!-- Slide background -->
+    <div id="slide-container">
+      <img id="slide-current" class="slide-img" src="" alt="">
+      <img id="slide-next" class="slide-img slide-hidden" src="" alt="">
+    </div>
+
+    <!-- Green / Red flash border -->
+    <div id="flash-border" class="flash-border"></div>
+
+    <!-- Text overlay (bottom) -->
+    <div id="text-overlay" class="text-overlay hidden">
+      <p id="text-content"></p>
+    </div>
+
+    <!-- Center text overlay -->
+    <div id="center-overlay" class="center-overlay hidden">
+      <p id="center-content"></p>
+    </div>
+
+    <!-- Question overlay -->
+    <div id="question-overlay" class="question-overlay hidden">
+      <div class="question-card">
+        <p id="question-text" class="question-text"></p>
+      </div>
+      <div id="question-answers" class="question-answers"></div>
+    </div>
+
+    <!-- Game container -->
+    <div id="game-container" class="game-container hidden"></div>
+  </div>
+
+  <!-- ===== GLOSSARY MODAL ===== -->
+  <div id="glossary-modal" class="glossary-modal hidden">
+    <div class="glossary-backdrop"></div>
+    <div class="glossary-panel">
+      <button class="glossary-close" id="glossary-close">&times;</button>
+      <h2>Словарь терминов</h2>
+      <div class="glossary-list" id="glossary-list"></div>
+    </div>
+  </div>
+
+  <!-- ===== INFO ICON (always visible) ===== -->
+  <button id="info-icon" class="info-icon">
+    <img src="info/icon.webp" alt="Словарь">
+  </button>
+
+  <!-- Scripts -->
+  <script src="js/glossary.js"></script>
+  <script src="js/question.js"></script>
+  <script src="js/games/drag-to-target.js"></script>
+  <script src="js/games/select-cards.js"></script>
+  <script src="js/games/find-on-image.js"></script>
+  <script src="js/games/order-cards.js"></script>
+  <script src="js/story-engine.js"></script>
+  <script src="js/maxim-story.js"></script>
+  <script src="js/dasha-story.js"></script>
+  <script src="js/ilya-story.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
